@@ -1,0 +1,24 @@
+name: AKT SQLite tests
+on:
+  push:
+    branches:
+      - akt100-sqlite-dev
+    paths:
+      - "server/**"
+      - ".github/workflows/akt-sqlite-tests.yml"
+  pull_request:
+    branches:
+      - akt100-sqlite-dev
+    paths:
+      - "server/**"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run SQLite unit tests
+        working-directory: server
+        run: python -m unittest -v
